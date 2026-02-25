@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoConciencia - ONG Ambiental</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.3.4/vue.global.prod.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+    }
+    nav {
+      background: #2e7d32;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.4rem; font-weight: bold; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav a { color: white; text-decoration: none; font-size: .95rem; }
+    nav a:hover { text-decoration: underline; }
+
+
+    section { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+
+    h2 { color: #2e7d32; margin-bottom: 1rem; font-size: 1.6rem; }
+    p  { line-height: 1.7; color: #555; margin-bottom: 1rem; }
+
+    .hero {
+      background: #e8f5e9;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .hero h1 { font-size: 2rem; color: #2e7d32; margin-bottom: 1rem; }
+    .hero p  { font-size: 1.1rem; color: #555; max-width: 600px; margin: 0 auto 1.5rem; }
+    .btn {
+      background: #2e7d32; color: white;
+      padding: .7rem 1.8rem; border-radius: 6px;
+      text-decoration: none; font-size: 1rem;
+      display: inline-block;
+    }
+    .btn:hover { background: #388e3c; }
+
+    .cards {
+      display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem;
+    }
+    .card {
+      flex: 1; min-width: 220px;
+      border: 1px solid #c8e6c9;
+      border-radius: 8px; padding: 1.2rem;
+      background: #f9fbe7;
+    }
+    .card h3 { color: #2e7d32; margin-bottom: .5rem; }
+    .card p  { font-size: .9rem; margin: 0; }
+
+
+    .acciones-list { margin-top: 1rem; }
+    .acciones-list li {
+      padding: .6rem 0;
+      border-bottom: 1px solid #eee;
+      font-size: .95rem;
+      color: #555;
+    }
+    .acciones-list li:last-child { border-bottom: none; }
+
+    .contacto-form { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; max-width: 500px; }
+    .contacto-form input,
+    .contacto-form textarea {
+      padding: .7rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: .95rem;
+      font-family: Arial, sans-serif;
+    }
+    .contacto-form input:focus,
+    .contacto-form textarea:focus { outline: none; border-color: #2e7d32; }
+    .contacto-form textarea { resize: vertical; height: 100px; }
+    .btn-enviar {
+      background: #2e7d32; color: white;
+      border: none; padding: .7rem 1.5rem;
+      border-radius: 6px; font-size: .95rem;
+      cursor: pointer; align-self: flex-start;
+    }
+    .btn-enviar:hover { background: #388e3c; }
+    .btn-enviar:disabled { background: #aaa; cursor: not-allowed; }
+    .exito { color: #2e7d32; font-weight: bold; margin-top: .5rem; }
+
+    footer {
+      background: #2e7d32; color: white;
+      text-align: center; padding: 1.2rem;
+      font-size: .85rem;
+    }
+
+    hr { border: none; border-top: 1px solid #e0e0e0; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <nav>
+    <div class="logo">🌿 EcoConciencia</div>
+    <ul>
+      <li><a href="#problemas">Problemas</a></li>
+      <li><a href="#acciones">Acciones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>🌍 El planeta necesita tu ayuda</h1>
+    <p>Somos una ONG dedicada a concientizar sobre la contaminación ambiental y promover un futuro más limpio para todos.</p>
+    <a href="#acciones" class="btn">Quiero ayudar</a>
+  </div>
+
+  
+  <section id="problemas">
+    <h2>¿Cuáles son los principales problemas?</h2>
+    <p>La contaminación ambiental afecta el aire, el agua y el suelo. Estos son los problemas más urgentes:</p>
+    <div class="cards">
+      <div class="card" v-for="p in problemas" :key="p.titulo">
+        <h3>{{ p.icono }} {{ p.titulo }}</h3>
+        <p>{{ p.descripcion }}</p>
+      </div>
+    </div>
+  </section>
+
+  <hr/>
+
+  <section id="acciones">
+    <h2>¿Qué podés hacer?</h2>
+    <p>Pequeñas acciones diarias generan un gran impacto colectivo:</p>
+    <ul class="acciones-list">
+      <li v-for="accion in acciones" :key="accion">✅ {{ accion }}</li>
+    </ul>
+  </section>
+
+  <hr/>
+
+
+  <section id="contacto">
+    <h2>Contactanos</h2>
+    <p>¿Querés sumarte como voluntario o tenés alguna consulta? Escribinos.</p>
+    <div class="contacto-form">
+      <input v-model="form.nombre" type="text" placeholder="Tu nombre" />
+      <input v-model="form.email"  type="email" placeholder="Tu email" />
+      <textarea v-model="form.mensaje" placeholder="Tu mensaje..."></textarea>
+      <button class="btn-enviar" @click="enviar" :disabled="!formValido">Enviar mensaje</button>
+      <p class="exito" v-if="enviado">¡Gracias! Tu mensaje fue enviado correctamente.</p>
+    </div>
+  </section>
+
+
+  <footer>
+    © 2025 EcoConciencia ONG — Todos los derechos reservados
+  </footer>
+
+</div>
+
+<script>
+const { createApp, ref, reactive, computed } = Vue;
+
+createApp({
+  setup() {
+    const problemas = [
+      { icono: titulo: 'Contaminación del aire',   descripcion: 'Las emisiones industriales y los vehículos liberan gases tóxicos que afectan la salud y el clima.' },
+      { icono: titulo: 'Contaminación del agua',   descripcion: 'Los residuos industriales y plásticos contaminan ríos, lagos y océanos, poniendo en peligro la vida acuática.' },
+      { icono: titulo: 'Contaminación del suelo',  descripcion: 'El uso excesivo de pesticidas y la basura degradan los suelos afectando cultivos y ecosistemas.' },
+    ];
+
+    const acciones = [
+      'Reducí el uso de plásticos de un solo uso',
+      'Usá el transporte público o andate en bici',
+      'Separé la basura y reciclá correctamente',
+      'Ahorrá agua y energía en tu casa',
+      'Plantá árboles o participá en jornadas de limpieza',
+      'Difundí información ambiental en tus redes',
+    ];
+
+    const form = reactive({ nombre: '', email: '', mensaje: '' });
+    const enviado = ref(false);
+
+    const formValido = computed(() =>
+      form.nombre.trim() !== '' &&
+      form.email.trim() !== '' &&
+      form.mensaje.trim() !== ''
+    );
+
+    function enviar() {
+      if (!formValido.value) return;
+      enviado.value = true;
+      form.nombre = ''; form.email = ''; form.mensaje = '';
+    }
+
+    return { problemas, acciones, form, formValido, enviado, enviar };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
+```
